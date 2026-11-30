@@ -8,3 +8,120 @@
 html { background: #080713; scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 button { font: inherit; }
+
+/* Responsive data table (Modern Web Guidance: container-query stacked layout + sticky headers) */
+.final-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.final-design-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  --label-2: "Designer";
+  --label-3: "Pipeline Stage";
+  --label-4: "Responsibility";
+  --label-5: "Key Specifications";
+}
+
+.final-design-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .final-design-table,
+  .final-design-table tbody,
+  .final-design-table tr,
+  .final-design-table th,
+  .final-design-table td {
+    display: block;
+  }
+
+  .final-design-table thead {
+    display: none;
+  }
+
+  .final-design-table tr {
+    padding: 0.75rem 1rem;
+  }
+
+  .final-design-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    padding: 0.5rem 0 0.6rem;
+    background: rgb(15 23 42 / 0.95);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .final-design-table tbody td {
+    padding: 0.45rem 0;
+  }
+
+  .final-design-table td::before {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(148 163 184);
+  }
+
+  .final-design-table td:nth-child(2)::before { content: var(--label-2); }
+  .final-design-table td:nth-child(3)::before { content: var(--label-3); }
+  .final-design-table td:nth-child(4)::before { content: var(--label-4); }
+  .final-design-table td:nth-child(5)::before { content: var(--label-5); }
+}
+
+/* Native <details> disclosure with custom animated chevron & smooth ::details-content transition */
+.final-disclosure > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.final-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.final-disclosure > summary::before {
+  content: "";
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+
+.final-disclosure[open] > summary::before {
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.final-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.final-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .final-disclosure > summary::before {
+    transition: rotate 0.2s ease, translate 0.2s ease;
+  }
+
+  .final-disclosure::details-content {
+    transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out allow-discrete;
+  }
+}

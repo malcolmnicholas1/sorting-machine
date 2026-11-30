@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import teamIcon from './assets/team-time-bros-icon.png'
 import teamLogo from './assets/team-time-bros-logo.png'
+import { FinalDesignSection } from './components/FinalDesignSection.jsx'
 import { PrototypeStage } from './components/PrototypeStage.jsx'
 import { ArrivalEffectScene } from './scenes/ArrivalEffect.jsx'
 import { MechanicalSorterScene } from './scenes/MechanicalSorter.jsx'
@@ -175,18 +176,21 @@ function App() {
           <a className="transition hover:text-cyan-200" href="#about">
             About
           </a>
+          <a className="font-medium text-amber-200 transition hover:text-amber-100" href="#final-design">
+            Final Design
+          </a>
           <a className="transition hover:text-cyan-200" href="#designs">
-            Designs
+            Prototypes
           </a>
           <a className="transition hover:text-cyan-200" href="#challenge">
             Challenge
           </a>
         </div>
         <a
-          href="#designs"
-          className="rounded-full border border-cyan-300/35 bg-cyan-300/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-300 hover:text-slate-950"
+          href="#final-design"
+          className="rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-300 hover:text-slate-950"
         >
-          View prototypes
+          Final Design
         </a>
       </nav>
 
@@ -210,10 +214,16 @@ function App() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
+              href="#final-design"
+              className="rounded-full bg-amber-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-200"
+            >
+              View Final Design
+            </a>
+            <a
               href="#designs"
               className="rounded-full bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-100"
             >
-              Explore our designs
+              Explore prototypes
             </a>
             <a
               href="#challenge"
@@ -259,6 +269,13 @@ function App() {
           </p>
         </div>
       </section>
+
+      <FinalDesignSection
+        expanded={expandedPrototype === 'final-design'}
+        anyExpanded={anyExpanded}
+        onExpand={() => setExpandedPrototype('final-design')}
+        onClose={() => setExpandedPrototype(null)}
+      />
 
       <section id="designs" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">

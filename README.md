@@ -4,6 +4,16 @@ Interactive 3D prototype gallery and build journal for **Team Time Bros** (Desti
 
 **Live Site:** [https://malcolmnicholas1.github.io/sorting-machine/](https://malcolmnicholas1.github.io/sorting-machine/)
 
+## Final Design
+
+The **Final Design** section documents Team Time Bros' production sorting machine with a live 3D CAD assembly (loading the team's 11 printable `.stl` files directly in Three.js), a responsive designers & subsystems summary table, detailed engineering cards, CAD preview renders, and direct STL downloads:
+
+- **Jenson** — Shape Feed Hopper
+- **Viaan** — Conveyor Belt
+- **Mercury** — Sensor Cage (`sensor_cage.stl`), Computer Box (`computer_box.stl`), and 9-part Motorized Rack & Pinion Collector Trolley
+- **Nate** — Unified Machine Frame
+- **Jack** — Raspberry Pi Zero Computer Vision & Stepper Control Software
+
 ## Interactive Prototypes
 
 Each 3D scene supports orbit/zoom camera controls (`Drag` to orbit, `Scroll` to zoom), simulation pause/resume (`⏸ PAUSE` / `▶ PLAY`), and a fullscreen modal view (`⛶` / `Esc`):
